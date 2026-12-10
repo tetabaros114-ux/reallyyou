@@ -103,12 +103,16 @@ export default function UploadPage() {
     <main className="flex-1 max-w-xl w-full mx-auto px-5 py-6">
       <Link href="/" className="font-extrabold text-lg tracking-tight">ReallyYou<span className="text-coral">?</span></Link>
 
-      <h1 className="text-3xl font-extrabold tracking-tight mt-8">Urcă chatul</h1>
-      <p className="text-mute mt-2">
-        În WhatsApp: deschide conversația → apasă pe nume → <b className="text-ink">Exportă chatul</b> → <b className="text-ink">Fără media</b>. Urcă aici fișierul .zip.
-      </p>
+      <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mt-8">
+        <span className="mask"><span>Urcă chatul.</span></span>
+      </h1>
+      <ol className="fade-up mt-5 grid grid-cols-3 gap-2 text-[13px]" style={{ animationDelay: "150ms" }}>
+        {[["1", "Deschide conversația și apasă pe nume"], ["2", "„Exportă chatul”"], ["3", "„Fără media”, apoi urcă .zip aici"]].map(([n, t]) => (
+          <li key={n} className="rounded-2xl border border-line bg-panel p-3"><div className="text-coral font-extrabold text-xs mb-1">0{n}</div>{t}</li>
+        ))}
+      </ol>
 
-      <label className="mt-6 block rounded-3xl border-2 border-dashed border-line hover:border-coral/60 bg-panel p-8 text-center cursor-pointer transition">
+      <label className="fade-up mt-4 block rounded-3xl border-2 border-dashed border-line hover:border-coral/60 bg-panel p-8 text-center cursor-pointer transition">
         <input type="file" accept=".zip,.txt" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
         {chat ? (
           <div>
@@ -118,13 +122,13 @@ export default function UploadPage() {
         ) : (
           <div>
             <div className="font-semibold">Alege fișierul .zip sau .txt</div>
-            <div className="text-sm text-mute mt-1">Fișierul e citit întâi aici, pe telefonul tău.</div>
+            <div className="text-sm text-mute mt-1">Fișierul e citit întâi aici, pe telefonul tău. Cifrele apar înainte să trimiți ceva.</div>
           </div>
         )}
       </label>
 
       {chat && (
-        <div className="mt-6 space-y-6">
+        <div className="fade-up mt-6 space-y-6">
           <div>
             <div className="font-semibold mb-2">Care ești tu?</div>
             <div className="flex flex-wrap gap-2">
@@ -158,7 +162,7 @@ export default function UploadPage() {
       )}
 
       {busy && (
-        <div className="mt-6 notif p-4 flex gap-3 items-center">
+        <div className="mt-6 notif notif-in p-4 flex gap-3 items-center">
           <Avatar id={chat?.isGroup ? "99plus" : "telefonul"} size={36} />
           <div className="text-sm">{LOADING[tick % LOADING.length]}</div>
         </div>

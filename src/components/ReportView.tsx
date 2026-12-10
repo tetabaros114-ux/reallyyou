@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Avatar } from "./Avatar";
+import { Reveal } from "./Reveal";
 import { displayName } from "./StatsView";
 import { CHARACTERS, type CharacterId } from "@/lib/ai/characters";
 import type { Quote, Section } from "@/lib/ai/schema";
@@ -8,7 +9,7 @@ import type { Quote, Section } from "@/lib/ai/schema";
 export function Notification({ character, children, time = "acum" }: { character: CharacterId; children: React.ReactNode; time?: string }) {
   const c = CHARACTERS[character];
   return (
-    <div className="notif p-4 flex gap-3">
+    <div className="notif notif-in p-4 flex gap-3">
       <div className="shrink-0"><Avatar id={character} size={38} /></div>
       <div className="min-w-0 flex-1">
         <div className="flex justify-between text-xs text-mute mb-1">
@@ -48,6 +49,7 @@ export function SectionCard({ s, owner, reportId, locked = false }: { s: Section
     await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json", ...keyHeader() }, body: JSON.stringify({ reportId, sectionId: s.id, value }) }).catch(() => {});
   }
   return (
+    <Reveal>
     <section className={`rounded-3xl border bg-panel p-5 ${TONE[s.tone] ?? TONE.neutral} ${locked ? "locked" : ""}`}>
       <h3 className={`text-lg font-bold mb-2 ${s.tone === "good" ? "text-mint" : s.tone === "bad" ? "text-red" : ""}`}>{s.title}</h3>
       {s.paragraphs.map((p, i) => <p key={i} className="text-[15px] leading-relaxed text-ink/90 mb-3">{p}</p>)}
@@ -65,6 +67,7 @@ export function SectionCard({ s, owner, reportId, locked = false }: { s: Section
         </div>
       )}
     </section>
+    </Reveal>
   );
 }
 

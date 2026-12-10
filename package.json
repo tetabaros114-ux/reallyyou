@@ -10,6 +10,7 @@
     "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "jszip": "^3.10.2",
     "next": "16.5.1",

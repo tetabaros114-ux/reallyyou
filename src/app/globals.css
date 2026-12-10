@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
 
 :root {
   --bg: #0d0c12;
@@ -26,7 +27,7 @@
   --color-mint: var(--mint);
   --color-warn: var(--warn);
   --color-red: var(--red);
-  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html { background: var(--bg); color-scheme: dark; }
@@ -60,3 +61,22 @@ body {
   border: 1px solid var(--line); background: var(--panel); color: var(--ink);
   border-radius: 16px; padding: 12px 18px; font-weight: 600;
 }
+
+/* Mișcare: un singur lucru se mișcă odată, cu un motiv. Accelerare scurtă, frânare lungă. */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+.mask { display: block; overflow: hidden; padding-bottom: .08em; }
+.mask > span { display: block; transform: translateY(105%); animation: rise .9s var(--ease-out) forwards; }
+@keyframes rise { to { transform: translateY(0); } }
+.fade-up { opacity: 0; transform: translateY(14px); animation: fadeUp .8s var(--ease-out) forwards; }
+@keyframes fadeUp { to { opacity: 1; transform: none; } }
+.notif-in { opacity: 0; transform: translateY(-10px) scale(.98); animation: notifIn .7s var(--ease-out) forwards; }
+@keyframes notifIn { to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+.bar-grow { transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease-out); }
+.in .bar-grow, .bar-grow.in { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .mask > span, .fade-up, .notif-in { animation: none; opacity: 1; transform: none; }
+  .reveal, .bar-grow { opacity: 1; transform: none; transition: none; }
+}
+.tabular { font-variant-numeric: tabular-nums; }

@@ -211,15 +211,19 @@ function Paywall({ view }: { view: View }) {
     else { alert(data.error ?? "Plata n-a pornit."); setBusy(null); }
   }
   return (
-    <div className="rounded-3xl border border-coral/60 bg-coral/10 p-5 space-y-3">
+    <div className="fade-up rounded-3xl border border-coral/60 bg-coral/10 p-5 space-y-3">
       <div className="font-bold text-lg">Deblochează tot raportul</div>
+      <p className="text-sm text-ink/80">Secțiunile încuiate sunt deja planificate pentru chatul tău. Le scriem imediat după plată, în 1–2 minute.</p>
       {options.map((p) => (
         <button key={p} onClick={() => pay(p)} disabled={!!busy} className={p === "bundle" ? "btn w-full justify-between" : "btn-ghost w-full justify-between"}>
           <span className="text-left">
             <span className="block">{PRODUCTS[p].name}{p === "bundle" ? " · recomandat" : ""}</span>
             <span className={`block text-xs font-normal ${p === "bundle" ? "text-[#1a0d09]/70" : "text-mute"}`}>{PRODUCTS[p].description}</span>
           </span>
-          <span>{busy === p ? "…" : formatLei(PRODUCTS[p].amount)}</span>
+          <span className="text-right tabular whitespace-nowrap shrink-0 pl-3">
+            {p === "bundle" && <span className="block text-xs font-normal line-through text-[#1a0d09]/60">{formatLei(PRODUCTS.report.amount + 3 * PRODUCTS.followup.amount)}</span>}
+            {busy === p ? "…" : formatLei(PRODUCTS[p].amount)}
+          </span>
         </button>
       ))}
       <p className="text-xs text-mute">Plată securizată prin Stripe: card, Apple Pay sau Google Pay. Primești și linkul pe email.</p>
