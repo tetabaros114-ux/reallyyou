@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0d0c12;
+  --panel: #17161f;
+  --panel-2: #1f1d29;
+  --line: #2c2a37;
+  --ink: #f5f3f8;
+  --mute: #a5a1b3;
+  --coral: #ff6a4d;
+  --lilac: #b8a6ff;
+  --mint: #7fe3b3;
+  --warn: #ffcf6b;
+  --red: #ff6b7a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-coral: var(--coral);
+  --color-lilac: var(--lilac);
+  --color-mint: var(--mint);
+  --color-warn: var(--warn);
+  --color-red: var(--red);
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { background: var(--bg); color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(184, 166, 255, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(255, 106, 77, 0.10), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.notif {
+  background: rgba(31, 29, 41, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.locked { filter: blur(6px); user-select: none; pointer-events: none; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  background: var(--coral); color: #1a0d09; font-weight: 700;
+  border-radius: 16px; padding: 14px 20px; transition: transform .15s, opacity .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: .5; transform: none; }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 16px; padding: 12px 18px; font-weight: 600;
 }
