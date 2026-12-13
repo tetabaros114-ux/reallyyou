@@ -59,3 +59,7 @@ Supabase în UE (Frankfurt), domeniu + Resend, Stripe pe firmă, pagini legale c
 
 - Teta lucrează în paralel la design. Nu modifica fișierele de UI (`src/app/page.tsx`, `src/app/incarca/`, `src/app/r/`, `src/components/`, `globals.css`) în etapa 1–2, decât dacă e strict nevoie, și spune-i.
 - Commit-uri mici, în română, cu teste/lint/build trecute. Push doar când îți cere.
+
+## Agentul de design
+
+Pentru orice lucru de UI/UX folosește agentul `flo-virtual` (`.claude/agents/flo-virtual.md`): gândește ca Flo și Călin și verifică vizual la 390×844 și 1440×900.
