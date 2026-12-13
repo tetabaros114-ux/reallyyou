@@ -6,7 +6,7 @@
 
 ReallyYou? e un site în română: omul urcă un export de chat WhatsApp și primește un raport sincer despre relație, scris de personaje („Telefonul”, „Bifa Albastră”, „Last Seen”, „Memento”, „99+” pentru grupuri), cu citate exacte din chat ca dovadă. Previzualizarea e gratuită, raportul complet și rapoartele următoare se plătesc per raport (Stripe, în lei).
 
-Planul complet (calendar, buget, decizii): https://claude.ai/artifact/2Dd7z8cpZ5mhdtENqVp2w5
+Planul complet (calendar, buget, decizii): `docs/PLAN.md` (copie a documentului https://claude.ai/artifact/2Dd7z8cpZ5mhdtENqVp2w5)
 
 ## Comenzi
 
